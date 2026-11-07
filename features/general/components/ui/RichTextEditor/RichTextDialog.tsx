@@ -93,13 +93,13 @@ export function RichTextDialog({
                   variant="ghost"
                   size={"square"}
                   disabled={!canUndo}
+                  title={t("editor.undo")}
+                  aria-label={t("editor.undo")}
                   onMouseDown={(e) => {
                     e.preventDefault();
                     editor?.chain().focus().undo().run();
                   }}
-                  className="size-8 rounded-component p-0 flex items-center justify-center transition-colors hover:bg-card-thick disabled:opacity-30"
-                  title={t("editor.undo")}
-                  aria-label={t("editor.undo")}>
+                >
                   <Undo2Icon />
                 </Button>
 
@@ -108,13 +108,13 @@ export function RichTextDialog({
                   variant="ghost"
                   size={"square"}
                   disabled={!canRedo}
+                  title={t("editor.redo")}
+                  aria-label={t("editor.redo")}
                   onMouseDown={(e) => {
                     e.preventDefault();
                     editor?.chain().focus().redo().run();
                   }}
-                  className="size-8 rounded-component p-0 flex items-center justify-center transition-colors hover:bg-card-thick disabled:opacity-30"
-                  title={t("editor.redo")}
-                  aria-label={t("editor.redo")}>
+                >
                   <Redo2Icon />
                 </Button>
               </div>
